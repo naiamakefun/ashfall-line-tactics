@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashfall Line — a turn-based tactics skirmish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="src/ui.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="board" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="hud-left">
+      <div class="hud-title">ASHFALL LINE</div>
+      <div id="turn-label" class="hud-sub">Turn 1 — your move</div>
+      <div id="order-strip" class="order-strip" aria-label="turn order"></div>
+    </div>
+    <div id="hud-right">
+      <div id="objective" class="hud-sub">Objective: break the Warden</div>
+      <div class="hud-buttons">
+        <button id="btn-end-turn" type="button">End turn <span class="key">E</span></button>
+        <button id="btn-help" type="button">Help <span class="key">H</span></button>
+        <button id="btn-restart" type="button">Restart <span class="key">R</span></button>
+      </div>
+    </div>
+  </div>
+  <div id="unit-panel"></div>
+  <div id="log" class="log" aria-live="polite"></div>
+  <div id="overlay" class="overlay">
+    <div class="card">
+      <h1>ASHFALL LINE</h1>
+      <p class="tag">A turn-based tactics skirmish on a broken ridgeline.</p>
+      <ul>
+        <li><b>Move</b> — click a blue tile, or <b>W A S D</b> / arrows, <b>Enter</b> to commit.</li>
+        <li><b>Strike</b> — click a red-outlined enemy in range, or <b>F</b>.</li>
+        <li><b>Turn order</b> runs the strip at the top left: every unit acts once per round.</li>
+        <li><b>Cover</b> cuts damage; <b>high ground</b> adds range and damage.</li>
+        <li>Break the <b>Warden</b> before your squad falls.</li>
+      </ul>
+      <button id="btn-start" type="button">Deploy <span class="key">Space</span></button>
+      <p class="fine">Mouse and keyboard. No network, no saves — a single skirmish.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

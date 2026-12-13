@@ -1,0 +1,193 @@
+/* Ashfall Line — interface chrome. Flat, legible, no external fonts. */
+:root {
+  --ink: #e9e4d8;
+  --dim: #a49c8b;
+  --edge: #2b2f38;
+  --panel: rgba(14, 17, 22, 0.88);
+  --ally: #4f9dd6;
+  --enemy: #cf5a4a;
+  --warn: #e0a33f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #07090c;
+  color: var(--ink);
+  font-family: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, monospace;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  transform-origin: top center;
+}
+
+#board {
+  display: block;
+  width: 1280px;
+  height: 720px;
+  background: #0c1015;
+  cursor: crosshair;
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 18px;
+  pointer-events: none;
+}
+
+#hud-left, #hud-right { pointer-events: auto; }
+
+.hud-title {
+  font-size: 18px;
+  letter-spacing: 0.34em;
+  color: #f2d9a0;
+  text-shadow: 0 0 10px rgba(242, 217, 160, 0.28);
+}
+
+.hud-sub {
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+.order-strip {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.order-chip {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  position: relative;
+}
+
+.order-chip.ally { color: #9fd0ef; border-color: #2c4a60; }
+.order-chip.enemy { color: #f0a89c; border-color: #5c2f28; }
+.order-chip.now { box-shadow: 0 0 0 2px #f2d9a0 inset, 0 0 10px rgba(242, 217, 160, 0.35); color: #fff8e6; }
+.order-chip.down { opacity: 0.28; text-decoration: line-through; }
+
+.hud-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+button {
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: rgba(24, 29, 37, 0.94);
+  border: 1px solid #39404c;
+  border-radius: 4px;
+  padding: 7px 11px;
+  cursor: pointer;
+}
+
+button:hover { background: #232b35; border-color: #5a6673; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+.key {
+  font-size: 10px;
+  color: #6f7a88;
+  border: 1px solid #39404c;
+  border-radius: 3px;
+  padding: 0 3px;
+  margin-left: 5px;
+}
+
+#unit-panel {
+  position: absolute;
+  left: 18px;
+  bottom: 96px;
+  width: 268px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  display: none;
+}
+
+#unit-panel.show { display: block; }
+#unit-panel .name { font-size: 13px; color: #f2d9a0; letter-spacing: 0.08em; }
+#unit-panel .row { display: flex; justify-content: space-between; color: var(--dim); }
+#unit-panel .row b { color: var(--ink); font-weight: 600; }
+
+.log {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 380px;
+  max-height: 130px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.log div:last-child { color: var(--ink); }
+.log .hit { color: #f0a89c; }
+.log .miss { color: #8fb8c9; }
+.log .good { color: #a8d99a; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, rgba(12, 16, 21, 0.82), rgba(4, 6, 9, 0.97));
+  backdrop-filter: blur(2px);
+}
+
+.overlay.hidden { display: none; }
+
+.card {
+  width: 620px;
+  background: rgba(13, 17, 23, 0.96);
+  border: 1px solid #333b46;
+  border-radius: 8px;
+  padding: 26px 30px 22px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+.card h1 {
+  margin: 0 0 4px;
+  font-size: 30px;
+  letter-spacing: 0.28em;
+  color: #f2d9a0;
+}
+
+.card .tag { margin: 0 0 16px; color: var(--dim); font-size: 12.5px; }
+.card ul { margin: 0 0 18px; padding-left: 18px; font-size: 12.5px; line-height: 1.85; color: #c8c2b4; }
+.card ul b { color: #f2d9a0; }
+.card .fine { margin: 14px 0 0; font-size: 11px; color: #6f7a88; }
