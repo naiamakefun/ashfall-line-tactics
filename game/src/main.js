@@ -501,6 +501,28 @@ if (shot) {
     pushLog(state, 'Thrall misses Sergeant Ivo: missed at 78%.', 'miss');
     pushLog(state, 'Sergeant Ivo moves to 8,6.');
     paintHud();
+  } else if (shot === 'reach') {
+    // Opening move: the unit in hand, every cell it can walk to, every enemy it can strike.
+    // No preview card here, so the board itself is the subject of the frame.
+    state.round = 1;
+    const vg = state.units.find((u) => u.id === 'a-vg');
+    state.queue = state.queue.filter((u) => u.alive);
+    state.turnIndex = 0;
+    while (state.turnIndex < state.queue.length && state.queue[state.turnIndex].id !== 'a-vg') {
+      state.turnIndex += 1;
+    }
+    refreshOverlays();
+    if (vg && reach.size > 0) {
+      const cells = [...reach.values()];
+      const pick = cells[Math.floor(cells.length / 3)];
+      hovered = { x: pick.x, y: pick.y };
+      hoverPath = pathTo(state.map, state.units, vg, pick.x, pick.y);
+    }
+    pushLog(state, 'Ridge 7 — the Warden holds the far side. Break it.');
+    // Named from whoever actually holds the turn, so the frame can never caption the wrong unit.
+    const acting = currentUnit(state);
+    pushLog(state, `Turn order is shared: ${acting ? acting.name : 'no one'} is up, blue cells are the ground it can take.`);
+    paintHud();
   } else if (shot === 'end') {
     state.round = 7;
     for (const u of state.units) {

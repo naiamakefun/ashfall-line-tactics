@@ -13,7 +13,7 @@ mkdirSync(outDir, { recursive: true });
 
 const scenes = [
   { name: '1-play.jpg', query: '?shot=play&seed=1' },
-  { name: '2-start.jpg', query: '?seed=1' },
+  { name: '2-reach.jpg', query: '?shot=reach&seed=1' },
   { name: '3-end.jpg', query: '?shot=end&seed=1' },
 ];
 
