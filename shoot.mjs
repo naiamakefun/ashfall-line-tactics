@@ -1,5 +1,7 @@
 // shoot.mjs — take the entry's screenshots from the running game, at the kit's sizes.
 // The kit asks for 3 or 4 PNG/JPEG shots, min short side 480, max long side 1280, under 256 KiB each.
+// Name order is cover order (the first file is the contact sheet's big slot), so the mid-skirmish
+// board leads: 1-play.jpg is the game being played, not the instruction card.
 // Run: node shoot.mjs [baseUrl] [outDir]
 
 import { chromium } from '/home/ubuntu/.npm-global/lib/node_modules/playwright/index.mjs';
@@ -10,8 +12,8 @@ const outDir = process.argv[3] ?? './screenshots';
 mkdirSync(outDir, { recursive: true });
 
 const scenes = [
-  { name: '1-start.jpg', query: '?seed=1' },
-  { name: '2-play.jpg', query: '?shot=play&seed=1' },
+  { name: '1-play.jpg', query: '?shot=play&seed=1' },
+  { name: '2-start.jpg', query: '?seed=1' },
   { name: '3-end.jpg', query: '?shot=end&seed=1' },
 ];
 
